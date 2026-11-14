@@ -63,6 +63,8 @@ def make_backend(device):
             values, fences = [], []
             for argument in arguments:
                 if isinstance(argument, torch.Tensor):
+                    if argument.device.type == "cpu":
+                        argument = device.upload(argument)
                     storage = _storage(argument)
                     if storage.owner is not device:
                         raise ValueError(
